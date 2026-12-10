@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="fanTitle fanDesc">
+  <title id="fanTitle">FAN Barbería — emblema de la marca</title>
+  <desc id="fanDesc">Emblema circular de FAN Barbería en negro, crema y oro, con tijeras y barber pole.</desc>
+
+  <defs>
+    <radialGradient id="fanBg" cx="50%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#232019" />
+      <stop offset="58%" stop-color="#15120d" />
+      <stop offset="100%" stop-color="#0b0907" />
+    </radialGradient>
+    <clipPath id="poleClip">
+      <rect x="486" y="222" width="52" height="92" rx="26" />
+    </clipPath>
+  </defs>
+
+  <rect width="1024" height="1024" fill="#0d0b08" />
+  <rect width="1024" height="1024" fill="url(#fanBg)" />
+
+  <circle cx="512" cy="512" r="404" fill="none" stroke="#f4eee2" stroke-width="5" />
+  <circle cx="512" cy="512" r="376" fill="none" stroke="#c8a45e" stroke-width="2" opacity="0.9" />
+
+  <!-- Barber pole -->
+  <g>
+    <rect x="476" y="204" width="72" height="16" rx="8" fill="#c8a45e" />
+    <rect x="486" y="222" width="52" height="92" rx="26" fill="#f4eee2" />
+    <g clip-path="url(#poleClip)">
+      <rect x="486" y="222" width="52" height="92" fill="#f4eee2" />
+      <path d="M486 246 538 222M486 270 538 246M486 294 538 270M486 318 538 294" stroke="#17130d" stroke-width="6" />
+      <path d="M486 222 538 246M486 246 538 270M486 270 538 294M486 294 538 318" stroke="#c8a45e" stroke-width="6" />
+    </g>
+    <rect x="476" y="316" width="72" height="16" rx="8" fill="#c8a45e" />
+  </g>
+
+  <!-- Scissors left -->
+  <g transform="translate(196 438) scale(2.35)" fill="none" stroke="#f4eee2" stroke-width="2.2" stroke-linecap="round">
+    <circle cx="11" cy="12" r="6.2" />
+    <circle cx="11" cy="36" r="6.2" />
+    <path d="M16 15 44 39M16 33 44 9" />
+  </g>
+
+  <!-- Scissors right (mirrored) -->
+  <g transform="translate(828 438) scale(-2.35 2.35)" fill="none" stroke="#f4eee2" stroke-width="2.2" stroke-linecap="round">
+    <circle cx="11" cy="12" r="6.2" />
+    <circle cx="11" cy="36" r="6.2" />
+    <path d="M16 15 44 39M16 33 44 9" />
+  </g>
+
+  <text
+    x="512"
+    y="620"
+    text-anchor="middle"
+    fill="#f4eee2"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="196"
+    font-weight="500"
+    letter-spacing="16"
+  >FAN</text>
+
+  <text
+    x="518"
+    y="700"
+    text-anchor="middle"
+    fill="#f4eee2"
+    font-family="Manrope, 'Segoe UI', sans-serif"
+    font-size="48"
+    font-weight="500"
+    letter-spacing="21"
+  >BARBERÍA</text>
+
+  <rect x="404" y="738" width="216" height="2" fill="#c8a45e" />
+  <path d="M512 760 521 784 545 793 521 802 512 826 503 802 479 793 503 784Z" fill="#c8a45e" />
+
+  <text
+    x="512"
+    y="874"
+    text-anchor="middle"
+    fill="#e4cd97"
+    font-family="Manrope, 'Segoe UI', sans-serif"
+    font-size="25"
+    font-weight="600"
+    letter-spacing="11"
+  >PERFUMERÍA · ESTILO</text>
+</svg>

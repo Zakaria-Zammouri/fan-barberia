@@ -1,0 +1,64 @@
+<section class="page-head">
+  <div class="container page-head__inner">
+    <nav class="crumbs" aria-label="Migas de pan">
+      <a routerLink="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Información legal</span>
+    </nav>
+    <h1 class="display display--sm">Información legal</h1>
+    <p class="lead">
+      Transparencia sobre quiénes somos, cómo tratamos tus datos y cómo funcionan los
+      pedidos, envíos y devoluciones.
+    </p>
+    <span class="legal-updated">{{ updated }}</span>
+  </div>
+</section>
+
+<section class="container legal">
+  <aside class="legal-nav" aria-label="Índice de contenidos">
+    <span class="eyebrow">En esta página</span>
+    <nav>
+      @for (section of sections; track section.id) {
+        <a [href]="'#' + section.id">{{ section.title }}</a>
+      }
+    </nav>
+    <div class="legal-nav__help">
+      <p>¿Te queda alguna duda?</p>
+      <a [href]="waLink" target="_blank" rel="noopener noreferrer">
+        Escríbenos por WhatsApp
+        <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+      </a>
+    </div>
+  </aside>
+
+  <div class="legal-body">
+    @for (section of sections; track section.id) {
+      <article class="legal-section" [id]="section.id">
+        <h2>{{ section.title }}</h2>
+        @for (paragraph of section.paragraphs; track $index) {
+          <p>{{ paragraph }}</p>
+        }
+        @if (section.bullets?.length) {
+          <ul>
+            @for (bullet of section.bullets; track bullet) {
+              <li>{{ bullet }}</li>
+            }
+          </ul>
+        }
+      </article>
+    }
+
+    <div class="legal-contact">
+      <h2>Contacto</h2>
+      <p>
+        Para cualquier consulta relacionada con estas condiciones puedes escribirnos a
+        <a [href]="'mailto:' + email">{{ email }}</a> o por WhatsApp al
+        <a [href]="waLink" target="_blank" rel="noopener noreferrer">+34 603 26 79 64</a>.
+      </p>
+      <p>
+        También puedes consultar nuestra
+        <a routerLink="/contacto">página de contacto</a> para el resto de vías.
+      </p>
+    </div>
+  </div>
+</section>

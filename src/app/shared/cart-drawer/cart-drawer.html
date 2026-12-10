@@ -1,0 +1,132 @@
+@if (ui.cartOpen()) {
+  <div class="drawer" role="dialog" aria-modal="true" aria-label="Tu cesta de la compra">
+    <button
+      type="button"
+      class="drawer__scrim"
+      (click)="ui.closeCart()"
+      aria-label="Cerrar la cesta"
+    ></button>
+
+    <aside class="drawer__panel">
+      <header class="drawer__header">
+        <div>
+          <span class="eyebrow">Tu selección</span>
+          <h2>La cesta <span>({{ cart.count() }})</span></h2>
+        </div>
+        <button
+          type="button"
+          class="drawer__close"
+          (click)="ui.closeCart()"
+          aria-label="Cerrar la cesta"
+          autofocus
+        >
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+
+      @if (cart.detailed().length === 0) {
+        <div class="drawer__empty">
+          <svg class="icon" aria-hidden="true"><use href="#i-bag"></use></svg>
+          <h3>Tu cesta está vacía</h3>
+          <p class="text-muted">
+            Descubre perfumes, colonias y esenciales de barbería seleccionados por FAN.
+          </p>
+          <a routerLink="/tienda" class="btn btn--outline" (click)="ui.closeCart()">
+            Explorar la tienda
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </a>
+        </div>
+      } @else {
+        <ul class="drawer__lines">
+          @for (line of cart.detailed(); track line.id) {
+            <li class="line">
+              <a
+                class="line__image"
+                [routerLink]="['/producto', line.id]"
+                (click)="ui.closeCart()"
+                [attr.aria-label]="'Ver ' + line.name"
+              >
+                <img
+                  [src]="line.image"
+                  [alt]="line.name"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+
+              <div class="line__body">
+                <a
+                  class="line__name"
+                  [routerLink]="['/producto', line.id]"
+                  (click)="ui.closeCart()"
+                >{{ line.name }}</a>
+                <span class="line__meta">{{ line.brand }} · {{ line.size }}</span>
+
+                <div class="qty">
+                  <button
+                    type="button"
+                    (click)="cart.decrement(line.id)"
+                    [attr.aria-label]="'Quitar una unidad de ' + line.name"
+                  >
+                    <svg class="icon" aria-hidden="true"><use href="#i-minus"></use></svg>
+                  </button>
+                  <span aria-live="polite">{{ line.qty }}</span>
+                  <button
+                    type="button"
+                    (click)="cart.increment(line.id)"
+                    [attr.aria-label]="'Añadir una unidad de ' + line.name"
+                  >
+                    <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="line__right">
+                <span class="line__price">{{ formatPrice(line.price * line.qty) }}</span>
+                <button
+                  type="button"
+                  class="line__remove"
+                  (click)="cart.remove(line.id)"
+                  [attr.aria-label]="'Eliminar ' + line.name + ' de la cesta'"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
+                </button>
+              </div>
+            </li>
+          }
+        </ul>
+
+        <footer class="drawer__footer">
+          <div class="drawer__subtotal">
+            <span>Subtotal</span>
+            <strong>{{ formatPrice(cart.subtotal()) }}</strong>
+          </div>
+
+          <p class="drawer__note">
+            IVA incluido. Los gastos de envío y la forma de pago se confirman por WhatsApp.
+          </p>
+
+          <a
+            routerLink="/carrito"
+            class="btn btn--block"
+            (click)="ui.closeCart()"
+          >
+            Tramitar pedido
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </a>
+          <button
+            type="button"
+            class="btn btn--whatsapp btn--block"
+            (click)="consult()"
+          >
+            <svg class="icon icon--filled" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+            Consultar por WhatsApp
+          </button>
+          <button type="button" class="drawer__clear" (click)="clear()">
+            Vaciar cesta
+          </button>
+        </footer>
+      }
+    </aside>
+  </div>
+}

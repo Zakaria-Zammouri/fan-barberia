@@ -1,0 +1,402 @@
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <span class="eyebrow" appReveal>Perfumería árabe &amp; barbería</span>
+      <h1 class="display" appReveal>
+        El ritual del<br />
+        caballero <em>moderno</em>
+      </h1>
+      <p class="lead" appReveal>
+        Perfumes de alta estela, colonias que enamoran y esenciales de barbería
+        elegidos uno a uno. Porque el detalle no se improvisa: se cultiva.
+      </p>
+
+      <div class="hero__actions" appReveal>
+        <a routerLink="/tienda" class="btn btn--lg">
+          Explorar la colección
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </a>
+        <a [href]="waLink" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--lg">
+          <svg class="icon icon--filled" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+          Asesoría gratuita
+        </a>
+      </div>
+
+      <dl class="hero__stats" appReveal>
+        <div>
+          <dt>24 h / 24 h</dt>
+          <dd>atención por WhatsApp</dd>
+        </div>
+        <div>
+          <dt>4,9/5</dt>
+          <dd>+900 valoraciones</dd>
+        </div>
+        <div>
+          <dt>24/48 h</dt>
+          <dd>entrega en España</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="hero__visual" appReveal>
+      <div class="hero__glow" aria-hidden="true"></div>
+
+      <figure class="hero__frame">
+        <img
+          src="images/products/khamrah.jpg"
+          alt="Perfume Khamrah de Lattafa, eau de parfum oriental especiado — FAN Barbería"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <figcaption class="hero__tag">
+          <span>Icono de la casa</span>
+          <strong>Khamrah · Lattafa</strong>
+        </figcaption>
+      </figure>
+
+      <div class="hero__float">
+        <span class="hero__float-icon">
+          <svg class="icon" aria-hidden="true"><use href="#i-sparkle"></use></svg>
+        </span>
+        <div>
+          <strong>+120 reseñas</strong>
+          <span>Fijación 8–10 h</span>
+        </div>
+      </div>
+
+      <div class="hero__float hero__float--bottom">
+        <span class="hero__float-icon hero__float-icon--gold">
+          <svg class="icon" aria-hidden="true"><use href="#i-scissors"></use></svg>
+        </span>
+        <div>
+          <strong>Asesoría 1 a 1</strong>
+          <span>Por WhatsApp</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="container trust__grid">
+    @for (item of trustItems; track item.title) {
+      <div class="trust__item">
+        <span class="trust__icon">
+          <svg class="icon" aria-hidden="true"><use [attr.href]="'#' + item.icon"></use></svg>
+        </span>
+        <div>
+          <strong>{{ item.title }}</strong>
+          <p>{{ item.text }}</p>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="section categories">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <div class="section-head__text">
+        <span class="eyebrow">Explora la casa</span>
+        <h2 class="mt-sm">Cada detalle, en su <em>lugar</em></h2>
+        <p class="lead">
+          Del perfume que abre conversaciones al producto que cierra el peinado.
+          Seis familias para construir tu ritual completo.
+        </p>
+      </div>
+      <a routerLink="/tienda" class="link-arrow">
+        Ver todo el catálogo
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+      </a>
+    </div>
+
+    <div class="cat-grid">
+      @for (category of categories; track category.id) {
+        <a
+          class="cat"
+          [routerLink]="['/tienda']"
+          [queryParams]="{ categoria: category.id }"
+          appReveal
+        >
+          <div class="cat__media">
+            <img [src]="category.image" [alt]="category.name + ' — FAN Barbería'" loading="lazy" decoding="async" />
+          </div>
+          <div class="cat__body">
+            <span class="cat__tagline">{{ category.tagline }}</span>
+            <h3>{{ category.name }}</h3>
+            <span class="cat__link">
+              Descubrir
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </span>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+@if (spotlight; as product) {
+  <section class="section section--dark spotlight">
+    <div class="container spotlight__inner">
+      <div class="spotlight__media" appReveal>
+        <div class="spotlight__ring" aria-hidden="true"></div>
+        <img
+          [src]="product.image"
+          [alt]="product.name + ' de ' + product.brand"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
+      <div class="spotlight__copy">
+        <span class="eyebrow eyebrow--light" appReveal>La pieza del mes</span>
+        <h2 appReveal>
+          Khamrah, el oriental<br />
+          que lo <em>cambió todo</em>
+        </h2>
+        <p appReveal>
+          Canela y nuez moscada reciben a los dátiles y el praliné. La vainilla,
+          el ámbar y el benjuí firman un fondo dulce y resinoso que permanece
+          horas en la piel. Un clásico moderno que no pasa de moda.
+        </p>
+
+        <dl class="spotlight__notes" appReveal>
+          @for (note of spotlightNotes(); track note.label) {
+            <div>
+              <dt>{{ note.label }}</dt>
+              <dd>{{ note.value }}</dd>
+            </div>
+          }
+        </dl>
+
+        <div class="spotlight__actions" appReveal>
+          <a [routerLink]="['/producto', product.id]" class="btn btn--gold btn--lg">
+            Ver el perfume
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+}
+
+<section class="section">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <div class="section-head__text">
+        <span class="eyebrow">Los más queridos</span>
+        <h2 class="mt-sm">Favoritos de la <em>casa</em></h2>
+        <p class="lead">
+          Los productos que más salen por la puerta. Si dudas, empieza por aquí:
+          nunca fallan.
+        </p>
+      </div>
+      <a routerLink="/tienda" class="link-arrow">
+        Ver la tienda
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+      </a>
+    </div>
+
+    <div class="grid grid-4">
+      @for (product of featured; track product.id) {
+        <app-product-card [product]="product" appReveal />
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream-deep ritual">
+  <div class="container ritual__inner">
+    <div class="ritual__copy" appReveal>
+      <span class="eyebrow">El ritual FAN</span>
+      <h2 class="mt-sm">Tres pasos, <em>cero</em> dudas</h2>
+      <p class="lead">
+        Elegir bien es la mitad del resultado. Te acompañamos en todo el proceso,
+        desde la primera pregunta hasta el último detalle del pedido.
+      </p>
+
+      <ul class="ritual__values">
+        @for (value of values; track value) {
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+            {{ value }}
+          </li>
+        }
+      </ul>
+
+      <a routerLink="/nosotros" class="link-arrow">
+        Conocernos un poco más
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+      </a>
+    </div>
+
+    <ol class="ritual__steps">
+      <li appReveal>
+        <span class="ritual__num">01</span>
+        <div>
+          <h3>Cuéntanos</h3>
+          <p>Qué aromas te gustan, para qué ocasión y cuánto quieres gastar.</p>
+        </div>
+      </li>
+      <li appReveal>
+        <span class="ritual__num">02</span>
+        <div>
+          <h3>Te asesoramos</h3>
+          <p>Dos o tres opciones honestas, explicadas sin tecnicismos y sin prisa.</p>
+        </div>
+      </li>
+      <li appReveal>
+        <span class="ritual__num">03</span>
+        <div>
+          <h3>Recíbelo</h3>
+          <p>Preparado el mismo día y en casa en 24/48 h, con seguimiento.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+@if (newArrivals.length > 0) {
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-head" appReveal>
+        <div class="section-head__text">
+          <span class="eyebrow">Recién llegados</span>
+          <h2 class="mt-sm">Lo último en la <em>estantería</em></h2>
+        </div>
+        <a routerLink="/tienda" [queryParams]="{ orden: 'novedades' }" class="link-arrow">
+          Ver novedades
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </a>
+      </div>
+
+      <div class="grid grid-4">
+        @for (product of newArrivals; track product.id) {
+          <app-product-card [product]="product" appReveal />
+        }
+      </div>
+    </div>
+  </section>
+}
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--center" appReveal>
+      <div class="section-head__text">
+        <span class="eyebrow eyebrow--center">Lo que dicen</span>
+        <h2 class="mt-sm">Clientes que <em>repiten</em></h2>
+      </div>
+    </div>
+
+    <div class="grid grid-3">
+      @for (item of testimonials; track item.name) {
+        <figure class="quote" appReveal>
+          <svg class="quote__mark icon" aria-hidden="true"><use href="#i-quote"></use></svg>
+          <div class="stars" role="img" aria-label="5 de 5 estrellas">
+            @for (star of [1, 2, 3, 4, 5]; track star) {
+              <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+            }
+          </div>
+          <blockquote>{{ item.quote }}</blockquote>
+          <figcaption>
+            <span class="quote__avatar">{{ item.initials }}</span>
+            <span>
+              <strong>{{ item.name }}</strong>
+              <small>{{ item.city }}</small>
+            </span>
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper faq">
+  <div class="container faq__inner">
+    <div class="faq__copy" appReveal>
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2 class="mt-sm">Antes de <em>preguntar</em></h2>
+      <p class="lead">
+        Y si no está aquí, escríbenos: contestamos de verdad, normalmente en
+        menos de una hora.
+      </p>
+      <a [href]="waLink" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
+        <svg class="icon icon--filled" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+        Preguntar por WhatsApp
+      </a>
+    </div>
+
+    <div class="accordion">
+      @for (faq of faqs; track faq.question; let index = $index) {
+        <div class="accordion__item">
+          <button
+            type="button"
+            class="accordion__trigger"
+            (click)="toggleFaq(index)"
+            [attr.aria-expanded]="openFaq() === index"
+            [attr.aria-controls]="'faq-panel-' + index"
+          >
+            {{ faq.question }}
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+          </button>
+          @if (openFaq() === index) {
+            <div class="accordion__panel" [id]="'faq-panel-' + index">
+              {{ faq.answer }}
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="newsletter">
+  <div class="container newsletter__inner">
+    <div appReveal>
+      <span class="eyebrow eyebrow--light">El club FAN</span>
+      <h2 class="mt-sm">Novedades que merecen<br /><em>abrir el correo</em></h2>
+      <p>
+        Lanzamientos, rituales y alguna sorpresa reservada a suscriptores. Sin
+        spam, prometido.
+      </p>
+    </div>
+
+    <div class="newsletter__form-wrap" appReveal>
+      @if (subscribed()) {
+        <div class="newsletter__done">
+          <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+          <div>
+            <strong>Ya estás dentro.</strong>
+            <p>Te escribiremos con lo primero que merezca la pena.</p>
+          </div>
+        </div>
+      } @else {
+        <form class="newsletter__form" (submit)="subscribe($event)" novalidate>
+          <label class="visually-hidden" for="newsletter-email">Tu correo electrónico</label>
+          <input
+            id="newsletter-email"
+            type="email"
+            name="email"
+            placeholder="tu@correo.com"
+            [value]="email()"
+            (input)="onEmailInput($event)"
+            [attr.aria-invalid]="emailError()"
+            autocomplete="email"
+          />
+          <button type="submit" class="btn btn--gold">
+            Apuntarme
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </button>
+        </form>
+        @if (emailError()) {
+          <p class="newsletter__error">Introduce un correo electrónico válido.</p>
+        }
+        <p class="newsletter__legal">
+          Al suscribirte aceptas nuestra
+          <a routerLink="/legal">política de privacidad</a>. Puedes darte de baja
+          cuando quieras.
+        </p>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,218 @@
+<section class="page-head">
+  <div class="container page-head__inner">
+    <nav class="crumbs" aria-label="Migas de pan">
+      <a routerLink="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Contacto</span>
+    </nav>
+    <span class="eyebrow">Estamos al otro lado</span>
+    <h1 class="display display--sm">Hablemos</h1>
+    <p class="lead">
+      Dudas de aroma, un pedido a medias o simplemente quieres que te recomendemos algo.
+      Escríbenos: contestamos personas, no máquinas.
+    </p>
+  </div>
+</section>
+
+<section class="container contact-cards">
+  @for (card of cards; track card.title) {
+    <article class="contact-card" appReveal>
+      <span class="contact-card__icon">
+        <svg class="icon" [class.icon--filled]="card.icon === 'i-whatsapp'" aria-hidden="true">
+          <use [attr.href]="'#' + card.icon"></use>
+        </svg>
+      </span>
+      <h2>{{ card.title }}</h2>
+      <p>{{ card.text }}</p>
+      @if (card.external) {
+        <a [href]="card.href" target="_blank" rel="noopener noreferrer" class="contact-card__link">
+          {{ card.action }}
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+        </a>
+      } @else {
+        <a [href]="card.href" class="contact-card__link">
+          {{ card.action }}
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </a>
+      }
+    </article>
+  }
+</section>
+
+<section class="container contact-layout">
+  <div class="contact-form-wrap" appReveal>
+    @if (sent()) {
+      <div class="contact-done">
+        <span class="contact-done__icon">
+          <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+        </span>
+        <h2>Mensaje preparado</h2>
+        <p>
+          Hemos abierto WhatsApp con tu mensaje listo para enviar. Si no se ha abierto,
+          pulsa el botón inferior o escríbenos directamente.
+        </p>
+        <div class="contact-done__actions">
+          <a [href]="waLink" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
+            <svg class="icon icon--filled" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+            Abrir WhatsApp
+          </a>
+          <button type="button" class="btn btn--outline" (click)="reset()">
+            Escribir otro mensaje
+          </button>
+        </div>
+      </div>
+    } @else {
+      <div class="contact-form__head">
+        <span class="eyebrow">Formulario</span>
+        <h2>Cuéntanos qué necesitas</h2>
+        <p>
+          Rellena los datos y prepararemos un mensaje de WhatsApp con tu consulta. No
+          guardamos nada en servidores: todo ocurre en tu dispositivo.
+        </p>
+      </div>
+
+      <form class="contact-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="c-name">Nombre *</label>
+            <input
+              id="c-name"
+              type="text"
+              formControlName="name"
+              autocomplete="name"
+              placeholder="Tu nombre"
+              [class.is-invalid]="isInvalid('name')"
+            />
+            @if (isInvalid('name')) {
+              <span class="field__error">Indica tu nombre.</span>
+            }
+          </div>
+
+          <div class="field">
+            <label for="c-email">Correo electrónico *</label>
+            <input
+              id="c-email"
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              placeholder="tu@correo.com"
+              [class.is-invalid]="isInvalid('email')"
+            />
+            @if (isInvalid('email')) {
+              <span class="field__error">Introduce un correo válido.</span>
+            }
+          </div>
+
+          <div class="field field--full">
+            <label for="c-subject">Asunto *</label>
+            <select
+              id="c-subject"
+              formControlName="subject"
+              [class.is-invalid]="isInvalid('subject')"
+            >
+              @for (subject of subjects; track subject) {
+                <option [value]="subject">{{ subject }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="field field--full">
+            <label for="c-message">Mensaje *</label>
+            <textarea
+              id="c-message"
+              formControlName="message"
+              rows="6"
+              placeholder="Cuéntanos con detalle: aromas que te gustan, producto que buscas, número de pedido…"
+              [class.is-invalid]="isInvalid('message')"
+            ></textarea>
+            @if (isInvalid('message')) {
+              <span class="field__error">Escríbenos al menos unas palabras (10 caracteres).</span>
+            }
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn--whatsapp btn--lg">
+          <svg class="icon icon--filled" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+          Preparar mensaje de WhatsApp
+        </button>
+
+        <p class="contact-form__note">
+          Al enviar aceptas que tratemos tus datos para responder a tu consulta. Consulta
+          nuestra <a routerLink="/legal">política de privacidad</a>.
+        </p>
+      </form>
+    }
+  </div>
+
+  <aside class="contact-side">
+    <div class="contact-info" appReveal>
+      <span class="eyebrow">Atención directa</span>
+      <h2>Prefieres el <em>directo</em>?</h2>
+      <p>
+        Si tienes prisa o quieres enseñarnos una foto de tu peinado, el chat es lo más
+        rápido.
+      </p>
+      <a [href]="waLink" target="_blank" rel="noopener noreferrer" class="contact-info__phone">
+        <svg class="icon icon--filled" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+        {{ phoneDisplay }}
+      </a>
+      <a [href]="instagramLink" target="_blank" rel="noopener noreferrer" class="contact-info__ig">
+        <svg class="icon" aria-hidden="true"><use href="#i-instagram"></use></svg>
+        @fan_barberia
+      </a>
+      <ul>
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+          24 h / 24 h · todos los días
+        </li>
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>
+          Atención online en toda España
+        </li>
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="#i-truck"></use></svg>
+          Envíos 24/48 h en península
+        </li>
+      </ul>
+      <a [href]="waLink" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--block">
+        <svg class="icon icon--filled" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+        Escribir por WhatsApp
+      </a>
+    </div>
+
+    <div class="contact-note" appReveal>
+      <span class="contact-note__mark">FAN</span>
+      <p>
+        «Si dudas entre dos perfumes, cuéntanos cómo vistes y qué música escuchas. A
+        veces el aroma correcto está más cerca de tu forma de ser que de una lista de
+        notas.»
+      </p>
+      <span class="contact-note__author">— El equipo de FAN</span>
+    </div>
+  </aside>
+</section>
+
+<section class="section section--paper faq-section" id="faq">
+  <div class="container faq-section__inner">
+    <div class="faq-section__copy" appReveal>
+      <span class="eyebrow">Antes de escribir</span>
+      <h2 class="mt-sm">Quizá ya está <em>resuelto</em></h2>
+      <p class="lead">
+        Las dudas más habituales, respondidas en dos líneas. Si no encuentras la tuya,
+        escríbenos sin problema.
+      </p>
+    </div>
+
+    <div class="faq-section__list">
+      @for (faq of faqs; track faq.question) {
+        <details class="faq-item">
+          <summary>
+            {{ faq.question }}
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+          </summary>
+          <p>{{ faq.answer }}</p>
+        </details>
+      }
+    </div>
+  </div>
+</section>

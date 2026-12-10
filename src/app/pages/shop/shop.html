@@ -1,0 +1,207 @@
+<section class="shop-hero">
+  <div class="container shop-hero__inner">
+    <div class="shop-hero__copy">
+      <nav class="crumbs" aria-label="Migas de pan">
+        <a routerLink="/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <a routerLink="/tienda">Tienda</a>
+        @if (activeCategoryInfo(); as category) {
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{{ category.name }}</span>
+        }
+      </nav>
+
+      <span class="eyebrow">{{ tagline() }}</span>
+      <h1 class="display display--sm">{{ title() }}</h1>
+      <p class="lead">{{ description() }}</p>
+    </div>
+
+    <div class="shop-hero__art" aria-hidden="true">
+      <span class="shop-hero__ring"></span>
+      <svg class="icon shop-hero__scissors"><use href="#i-scissors"></use></svg>
+      <span class="shop-hero__count">
+        <strong>{{ results().length }}</strong>
+        <span>productos</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<div class="container shop">
+  <aside class="filters" [class.is-open]="filtersOpen()" aria-label="Filtros del catálogo">
+    <div class="filters__head">
+      <h2>Filtrar</h2>
+      @if (hasActiveFilters()) {
+        <button type="button" class="filters__clear" (click)="clearAll()">Limpiar</button>
+      }
+      <button
+        type="button"
+        class="filters__close"
+        (click)="toggleFilters()"
+        aria-label="Cerrar filtros"
+      >
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+
+    <div class="filter-group">
+      <h3>Categoría</h3>
+      <ul class="filter-list">
+        <li>
+          <button
+            type="button"
+            [class.is-active]="activeCategory() === 'todos'"
+            (click)="setCategory('todos')"
+          >
+            <span>Todo</span>
+            <span class="filter-count">{{ counts().get('todos') }}</span>
+          </button>
+        </li>
+        @for (category of categories; track category.id) {
+          <li>
+            <button
+              type="button"
+              [class.is-active]="activeCategory() === category.id"
+              (click)="setCategory(category.id)"
+            >
+              <span>{{ category.name }}</span>
+              <span class="filter-count">{{ counts().get(category.id) }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="filter-group">
+      <h3>Marca</h3>
+      <ul class="filter-list">
+        @for (brand of brands; track brand) {
+          <li>
+            <label class="filter-check">
+              <input
+                type="checkbox"
+                [checked]="isBrandActive(brand)"
+                (change)="toggleBrand(brand)"
+              />
+              <span>{{ brand }}</span>
+            </label>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="filters__help">
+      <span class="filters__help-icon">
+        <svg class="icon" aria-hidden="true"><use href="#i-sparkle"></use></svg>
+      </span>
+      <p>¿No sabes cuál elegir? Te asesoramos en un minuto.</p>
+      <button type="button" class="btn btn--whatsapp btn--sm btn--block" (click)="askHelp()">
+        <svg class="icon icon--filled" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+        Escríbenos
+      </button>
+    </div>
+  </aside>
+
+  @if (filtersOpen()) {
+    <button
+      type="button"
+      class="filters-scrim"
+      (click)="toggleFilters()"
+      aria-label="Cerrar filtros"
+    ></button>
+  }
+
+  <section class="shop__main" aria-label="Productos">
+    <div class="toolbar">
+      <div class="toolbar__left">
+        <button type="button" class="toolbar__filter-btn" (click)="toggleFilters()">
+          <svg class="icon" aria-hidden="true"><use href="#i-filter"></use></svg>
+          Filtros
+        </button>
+
+        <label class="toolbar__search">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+          <input
+            type="search"
+            placeholder="Buscar en la colección…"
+            [value]="query()"
+            (input)="onSearch($event)"
+            aria-label="Buscar productos"
+          />
+        </label>
+      </div>
+
+      <div class="toolbar__right">
+        <span class="toolbar__count">
+          <strong>{{ results().length }}</strong> resultados
+        </span>
+        <label class="toolbar__sort">
+          <span>Ordenar</span>
+          <select [value]="sort()" (change)="setSort($event)" aria-label="Ordenar productos">
+            @for (option of sortOptions; track option.value) {
+              <option [value]="option.value">{{ option.label }}</option>
+            }
+          </select>
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+        </label>
+      </div>
+    </div>
+
+    @if (query().trim()) {
+      <div class="active-query">
+        Resultados para <strong>“{{ query() }}”</strong>
+        <button type="button" (click)="clearQuery()" aria-label="Quitar búsqueda">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+    }
+
+    @if (activeBrands().length > 0) {
+      <div class="active-chips">
+        @for (brand of activeBrands(); track brand) {
+          <button type="button" class="chip" (click)="toggleBrand(brand)">
+            {{ brand }}
+            <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+          </button>
+        }
+      </div>
+    }
+
+    @if (results().length === 0) {
+      <div class="empty">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+        <h2>Sin resultados</h2>
+        <p class="text-muted">
+          No encontramos productos con esos filtros. Prueba a quitar alguna marca o
+          a buscar con otra palabra.
+        </p>
+        <button type="button" class="btn btn--outline" (click)="clearAll()">
+          Limpiar filtros
+          <svg class="icon" aria-hidden="true"><use href="#i-rotate"></use></svg>
+        </button>
+      </div>
+    } @else {
+      <div class="product-grid">
+        @for (product of visibleResults(); track product.id) {
+          <app-product-card [product]="product" appReveal />
+        }
+      </div>
+
+      @if (hasMore()) {
+        <div class="load-more">
+          <button type="button" class="btn btn--outline" (click)="loadMore()">
+            Ver más productos ({{ results().length - visible() }})
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+          </button>
+          <div class="load-more__progress" aria-hidden="true">
+            <span [style.width.%]="(visible() / results().length) * 100"></span>
+          </div>
+        </div>
+      } @else {
+        <p class="shop__end">
+          Has visto los {{ results().length }} productos de esta selección.
+        </p>
+      }
+    }
+  </section>
+</div>

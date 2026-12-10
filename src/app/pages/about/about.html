@@ -1,0 +1,153 @@
+<section class="about-hero">
+  <div class="container about-hero__inner">
+    <div class="about-hero__copy">
+      <span class="eyebrow" appReveal>Nuestra historia</span>
+      <h1 class="display" appReveal>
+        Una barbería<br />
+        con alma de <em>perfumería</em>
+      </h1>
+      <p class="lead" appReveal>
+        FAN nació de una obsesión sencilla: que cada hombre encuentre su aroma y su
+        ritual sin perderse en un mar de frascos. Ni tendencias vacías, ni promesas
+        imposibles. Solo buenos productos y una conversación honesta.
+      </p>
+      <div class="about-hero__actions" appReveal>
+        <a routerLink="/tienda" class="btn btn--lg">
+          Ver la colección
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </a>
+        <a [href]="waLink" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--lg">
+          <svg class="icon icon--filled" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+          Hablar con nosotros
+        </a>
+      </div>
+    </div>
+
+    <div class="about-hero__art" appReveal>
+      <div class="about-hero__mark"><app-brand-mark /></div>
+      <p class="about-hero__motto">Perfumería · Estilo · Carácter</p>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="container stats__grid">
+    @for (stat of stats; track stat.label) {
+      <div class="stats__item">
+        <strong>{{ stat.value }}</strong>
+        <span>{{ stat.label }}</span>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="section story">
+  <div class="container story__inner">
+    <div class="story__media" appReveal>
+      <img
+        src="images/products/khamrah-qahwa.jpg"
+        alt="Perfume Khamrah Qahwa de Lattafa en la selección de FAN Barbería"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="story__stamp">
+        <span>Desde</span>
+        <strong>2021</strong>
+        <span>con criterio</span>
+      </div>
+    </div>
+
+    <div class="story__copy" appReveal>
+      <span class="eyebrow">El origen</span>
+      <h2 class="mt-sm">De la silla de barbero<br />a la <em>estantería</em></h2>
+      <p>
+        Durante años, en la barbería se repetía la misma escena: un cliente salía con el
+        corte perfecto y nos preguntaba qué perfume llevábamos. La respuesta casi siempre
+        era la misma: algo árabe, cálido, con una estela que no se olvida.
+      </p>
+      <p>
+        Empezamos recomendando frascos a amigos. Después a sus amigos. Y cuando la lista
+        de WhatsApp se hizo demasiado larga, decidimos ordenarlo todo en una tienda: los
+        perfumes que de verdad merecen la pena, las ceras que aguantan un día entero y
+        los cuidados que hacen que la barba no pique.
+      </p>
+      <p>
+        Hoy FAN Barbería es una selección pequeña y deliberada. No trabajamos con todo el
+        mercado: trabajamos con lo que podemos defender cara a cara.
+      </p>
+
+      <a routerLink="/tienda" class="link-arrow">
+        Conoce lo que vendemos
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark values">
+  <div class="container">
+    <div class="section-head section-head--center" appReveal>
+      <div class="section-head__text">
+        <span class="eyebrow eyebrow--light eyebrow--center">Lo que nos mueve</span>
+        <h2 class="mt-sm">Cuatro reglas que no <em>negociamos</em></h2>
+      </div>
+    </div>
+
+    <div class="grid grid-4">
+      @for (value of values; track value.title) {
+        <article class="value" appReveal>
+          <span class="value__icon">
+            <svg class="icon" aria-hidden="true"><use [attr.href]="'#' + value.icon"></use></svg>
+          </span>
+          <h3>{{ value.title }}</h3>
+          <p>{{ value.text }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper process">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <div class="section-head__text">
+        <span class="eyebrow">Cómo trabajamos</span>
+        <h2 class="mt-sm">El método <em>FAN</em></h2>
+        <p class="lead">
+          Cuatro pasos para que comprar un perfume no sea una lotería. Ni online ni en
+          persona.
+        </p>
+      </div>
+    </div>
+
+    <ol class="process__steps">
+      @for (step of steps; track step.number) {
+        <li appReveal>
+          <span class="process__num">{{ step.number }}</span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container about-cta" appReveal>
+    <div class="about-cta__copy">
+      <span class="eyebrow">Hablemos</span>
+      <h2 class="mt-sm">¿Empezamos por tu <em>aroma</em>?</h2>
+      <p class="lead">
+        Cuéntanos qué buscas y te respondemos con dos o tres opciones reales. Sin
+        compromiso y sin letra pequeña.
+      </p>
+    </div>
+    <div class="about-cta__actions">
+      <a [href]="waLink" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--lg">
+        <svg class="icon icon--filled" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+        Escribir por WhatsApp
+      </a>
+      <a routerLink="/contacto" class="btn btn--outline btn--lg">Ver contacto</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,329 @@
+<div class="announce">
+  <div class="container announce__inner">
+    <p>
+      <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+      Atención 24 h / 24 h
+      <span class="announce__dot">·</span>
+      Entrega 24/48 h en toda España
+    </p>
+    <a [href]="waLink" target="_blank" rel="noopener noreferrer" class="announce__link">
+      <svg class="icon icon--filled" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+      Asesoría personalizada
+    </a>
+  </div>
+</div>
+
+<header class="site-header" [class.is-scrolled]="scrolled()">
+  <div class="container header__inner">
+    <button
+      type="button"
+      class="icon-btn header__burger"
+      (click)="ui.toggleMenu()"
+      [attr.aria-expanded]="ui.menuOpen()"
+      aria-label="Abrir menú"
+    >
+      <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+    </button>
+
+    <a
+      routerLink="/"
+      class="brand"
+      (click)="closeMenuAndSearch()"
+    >
+      <span class="brand__mark"><app-brand-mark /></span>
+      <span class="brand__tag">
+        <span>FAN</span>
+        <span>Barbería</span>
+      </span>
+      <span class="visually-hidden">— Ir al inicio</span>
+    </a>
+
+    <nav class="nav" aria-label="Navegación principal">
+      <a
+        routerLink="/"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="closeMenuAndSearch()"
+      >Inicio</a>
+      <a routerLink="/tienda" routerLinkActive="is-active" (click)="closeMenuAndSearch()">Tienda</a>
+      <a
+        routerLink="/tienda"
+        [queryParams]="{ categoria: 'perfumes' }"
+        (click)="closeMenuAndSearch()"
+      >Perfumes</a>
+      <a
+        routerLink="/tienda"
+        [queryParams]="{ categoria: 'styling' }"
+        (click)="closeMenuAndSearch()"
+      >Styling</a>
+      <a
+        routerLink="/tienda"
+        [queryParams]="{ categoria: 'barba' }"
+        (click)="closeMenuAndSearch()"
+      >Barba</a>
+      <a routerLink="/nosotros" routerLinkActive="is-active" (click)="closeMenuAndSearch()">Nosotros</a>
+    </nav>
+
+    <div class="header__actions">
+      <button type="button" class="icon-btn" (click)="openSearch()" aria-label="Buscar productos">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+      </button>
+
+      <a
+        routerLink="/favoritos"
+        class="icon-btn icon-btn--badge"
+        [attr.aria-label]="
+          'Ver mis favoritos, ' + wishlist.count() + (wishlist.count() === 1 ? ' guardado' : ' guardados')
+        "
+      >
+        <svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg>
+        @if (wishlist.count(); as count) {
+          <span class="count">{{ count }}</span>
+        }
+      </a>
+
+      <button
+        type="button"
+        class="icon-btn icon-btn--badge"
+        (click)="ui.openCart()"
+        [attr.aria-label]="'Abrir la cesta (' + cart.count() + ' artículos)'"
+      >
+        <svg class="icon" aria-hidden="true"><use href="#i-bag"></use></svg>
+        @if (cart.count(); as count) {
+          <span class="count">{{ count }}</span>
+        }
+      </button>
+
+      <a [href]="waLink" target="_blank" rel="noopener noreferrer" class="header__wa">
+        <svg class="icon icon--filled" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+        <span>Asesoría</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <router-outlet />
+</main>
+
+<footer class="footer">
+  <div class="container footer__top">
+    <div class="footer__brand">
+      <div class="footer__logo">
+        <span class="footer__mark"><app-brand-mark /></span>
+        <div>
+          <strong>FAN Barbería</strong>
+          <span>Perfumería · Estilo</span>
+        </div>
+      </div>
+      <p>
+        Perfumes árabes, colonias y esenciales de barbería seleccionados con criterio.
+        Atención personal y envío rápido desde España.
+      </p>
+      <div class="footer__social">
+        <a [href]="waLink" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de FAN Barbería">
+          <svg class="icon icon--filled" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+        </a>
+        <a [href]="instagramLink" target="_blank" rel="noopener noreferrer" aria-label="Instagram de FAN Barbería">
+          <svg class="icon" aria-hidden="true"><use href="#i-instagram"></use></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer__col">
+      <h3>Tienda</h3>
+      <a routerLink="/tienda">Todo el catálogo</a>
+      <a routerLink="/tienda" [queryParams]="{ categoria: 'perfumes' }">Perfumes</a>
+      <a routerLink="/tienda" [queryParams]="{ categoria: 'colonias' }">Colonias</a>
+      <a routerLink="/tienda" [queryParams]="{ categoria: 'styling' }">Styling</a>
+      <a routerLink="/tienda" [queryParams]="{ categoria: 'barba' }">Barba</a>
+    </div>
+
+    <div class="footer__col">
+      <h3>Ayuda</h3>
+      <a routerLink="/contacto">Contacto</a>
+      <a routerLink="/contacto">Envíos y entregas</a>
+      <a routerLink="/legal">Devoluciones</a>
+      <a routerLink="/legal">Aviso legal y privacidad</a>
+      <a routerLink="/favoritos">Mis favoritos</a>
+    </div>
+
+    <div class="footer__col footer__contact">
+      <h3>Hablemos</h3>
+      <a [href]="waLink" target="_blank" rel="noopener noreferrer" class="footer__phone">
+        <svg class="icon icon--filled" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+        {{ phoneDisplay }}
+      </a>
+      <span class="footer__hours">
+        <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+        24 h / 24 h · todos los días
+      </span>
+      <span class="footer__hours">
+        <svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>
+        Atención online en toda España
+      </span>
+      <a [href]="waLink" target="_blank" rel="noopener noreferrer" class="btn btn--outline-light btn--sm">
+        Escribir por WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <div class="container footer__bottom">
+    <p>© {{ year }} FAN Barbería. Todos los derechos reservados.</p>
+    <div class="footer__payments">
+      <span>Visa</span>
+      <span>Mastercard</span>
+      <span>Bizum</span>
+      <span>PayPal</span>
+    </div>
+    <p class="footer__made">Hecho con cuidado en España</p>
+  </div>
+</footer>
+
+<a
+  class="wa-float"
+  [href]="waLink"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Hablar con FAN Barbería por WhatsApp"
+>
+  <span class="wa-float__pulse" aria-hidden="true"></span>
+  <svg class="icon icon--filled" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+  <span class="wa-float__label">¿Te ayudamos?</span>
+</a>
+
+<app-cart-drawer />
+<app-toast />
+
+@if (ui.menuOpen()) {
+  <div class="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+    <button
+      type="button"
+      class="mobile-menu__scrim"
+      (click)="ui.closeMenu()"
+      aria-label="Cerrar menú"
+    ></button>
+
+    <nav class="mobile-menu__panel">
+      <div class="mobile-menu__head">
+        <span class="brand__mark brand__mark--mobile"><app-brand-mark /></span>
+        <button
+          type="button"
+          class="icon-btn"
+          (click)="ui.closeMenu()"
+          aria-label="Cerrar menú"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+
+      <div class="mobile-menu__links">
+        <a routerLink="/" (click)="ui.closeMenu()">Inicio</a>
+        <a routerLink="/tienda" (click)="ui.closeMenu()">Tienda</a>
+        <a routerLink="/tienda" [queryParams]="{ categoria: 'perfumes' }" (click)="ui.closeMenu()">
+          Perfumes <span>14</span>
+        </a>
+        <a routerLink="/tienda" [queryParams]="{ categoria: 'colonias' }" (click)="ui.closeMenu()">
+          Colonias <span>08</span>
+        </a>
+        <a routerLink="/tienda" [queryParams]="{ categoria: 'styling' }" (click)="ui.closeMenu()">
+          Styling <span>20</span>
+        </a>
+        <a routerLink="/tienda" [queryParams]="{ categoria: 'cabello' }" (click)="ui.closeMenu()">
+          Cabello <span>07</span>
+        </a>
+        <a routerLink="/tienda" [queryParams]="{ categoria: 'barba' }" (click)="ui.closeMenu()">
+          Barba <span>02</span>
+        </a>
+        <a routerLink="/nosotros" (click)="ui.closeMenu()">Nosotros</a>
+        <a routerLink="/contacto" (click)="ui.closeMenu()">Contacto</a>
+      </div>
+
+      <div class="mobile-menu__foot">
+        <span class="eyebrow">Atención personal</span>
+        <a [href]="waLink" target="_blank" rel="noopener noreferrer" class="mobile-menu__phone">
+          {{ phoneDisplay }}
+        </a>
+        <a [href]="waLink" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--block">
+          <svg class="icon icon--filled" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+          Escribir por WhatsApp
+        </a>
+        <a routerLink="/favoritos" class="mobile-menu__fav" (click)="ui.closeMenu()">
+          <svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg>
+          Mis favoritos ({{ wishlist.count() }})
+        </a>
+      </div>
+    </nav>
+  </div>
+}
+
+@if (ui.searchOpen()) {
+  <div class="search-modal" role="dialog" aria-modal="true" aria-label="Buscar en la tienda">
+    <button
+      type="button"
+      class="search-modal__scrim"
+      (click)="closeSearch()"
+      aria-label="Cerrar búsqueda"
+    ></button>
+
+    <div class="search-modal__panel">
+      <form class="search-form" (submit)="goSearch($event)">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+        <input
+          id="site-search"
+          type="search"
+          [value]="searchQuery()"
+          (input)="onSearchInput($event)"
+          placeholder="Busca un perfume, una cera, una marca…"
+          autocomplete="off"
+          aria-label="Buscar productos"
+        />
+        <button type="button" (click)="closeSearch()" aria-label="Cerrar búsqueda">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </form>
+
+      @if (searchQuery().trim()) {
+        @if (searchResults().length > 0) {
+          <div class="search-results">
+            <span class="search-results__label">{{ searchResults().length }} resultados</span>
+            @for (product of searchResults(); track product.id) {
+              <button type="button" class="search-result" (click)="openProduct(product.id)">
+                <img [src]="product.image" [alt]="product.name" loading="lazy" />
+                <span class="search-result__text">
+                  <strong>{{ product.name }}</strong>
+                  <small>{{ product.brand }} · {{ product.size }}</small>
+                </span>
+                <span class="search-result__price">{{ formatPrice(product.price) }}</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+              </button>
+            }
+            <button type="button" class="search-all" (click)="goSearch()">
+              Ver todos los resultados
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </button>
+          </div>
+        } @else {
+          <p class="search-empty">
+            No encontramos nada para “{{ searchQuery() }}”. Prueba con “khamrah”,
+            “barba” o “colonia”.
+          </p>
+        }
+      } @else {
+        <div class="search-suggest">
+          <span class="search-suggest__label">Búsquedas populares</span>
+          <div class="search-suggest__chips">
+            @for (term of popularSearches; track term) {
+              <button type="button" (click)="setQuery(term)">{{ term }}</button>
+            }
+          </div>
+        </div>
+      }
+
+      <div class="search-footer">
+        <span><kbd>Esc</kbd> para cerrar</span>
+        <span><kbd>Ctrl</kbd> + <kbd>K</kbd> para abrir</span>
+      </div>
+    </div>
+  </div>
+}

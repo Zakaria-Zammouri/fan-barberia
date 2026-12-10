@@ -1,0 +1,359 @@
+@if (product(); as product) {
+  <div class="container crumbs-bar">
+    <nav class="crumbs" aria-label="Migas de pan">
+      <a routerLink="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a routerLink="/tienda">Tienda</a>
+      <span aria-hidden="true">/</span>
+      <a [routerLink]="['/tienda']" [queryParams]="{ categoria: product.category }">
+        {{ categoryName() }}
+      </a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ product.name }}</span>
+    </nav>
+  </div>
+
+  <section class="product">
+    <div class="container product__inner">
+      <div class="gallery" appReveal>
+        <div class="gallery__main">
+          <img
+            [src]="gallery[activeImage()]"
+            [alt]="product.name + ' de ' + product.brand + ' — FAN Barbería'"
+            fetchpriority="high"
+            decoding="async"
+          />
+
+          <div class="gallery__badges">
+            @if (product.badge) {
+              <span class="badge">{{ product.badge }}</span>
+            }
+          </div>
+
+          <button
+            type="button"
+            class="gallery__wish"
+            [class.is-active]="inWishlist()"
+            (click)="toggleWishlist()"
+            [attr.aria-pressed]="inWishlist()"
+            [attr.aria-label]="
+              inWishlist() ? 'Quitar de favoritos' : 'Guardar en favoritos'
+            "
+          >
+            <svg class="icon" [class.icon--filled]="inWishlist()" aria-hidden="true">
+              <use href="#i-heart"></use>
+            </svg>
+          </button>
+        </div>
+
+        @if (gallery.length > 1) {
+          <div class="gallery__thumbs" role="tablist" aria-label="Imágenes del producto">
+            @for (image of gallery; track image; let index = $index) {
+              <button
+                type="button"
+                role="tab"
+                class="gallery__thumb"
+                [class.is-active]="activeImage() === index"
+                [attr.aria-selected]="activeImage() === index"
+                (click)="selectImage(index)"
+                [attr.aria-label]="'Ver imagen ' + (index + 1)"
+              >
+                <img [src]="image" [alt]="product.name + ' — imagen ' + (index + 1)" loading="lazy" />
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="info" appReveal>
+        <div class="info__top">
+          <span class="info__brand">{{ product.brand }}</span>
+          <span class="info__sku">Ref. {{ product.sku }}</span>
+        </div>
+
+        <h1>{{ product.name }}</h1>
+
+        <div class="info__rating">
+          <span class="stars" aria-hidden="true">
+            @for (star of [1, 2, 3, 4, 5]; track star) {
+              <svg class="icon" [class.icon--filled]="star <= product.rating"><use href="#i-star"></use></svg>
+            }
+          </span>
+          <strong>{{ product.rating }}</strong>
+          <span>· {{ product.reviews }} valoraciones</span>
+          @if (product.isNew) {
+            <span class="info__new">Novedad</span>
+          }
+        </div>
+
+        <p class="info__short">{{ product.shortDescription }}</p>
+
+        <div class="info__price">
+          <strong>{{ formatPrice(product.price) }}</strong>
+          <span class="info__price-note">IVA incluido</span>
+        </div>
+
+        <div class="info__meta">
+          <div>
+            <span>Formato</span>
+            <strong>{{ product.size }}</strong>
+          </div>
+          <div>
+            <span>Categoría</span>
+            <strong>{{ categoryName() }}</strong>
+          </div>
+          <div>
+            <span>Disponibilidad</span>
+            <strong class="is-green">En stock</strong>
+          </div>
+        </div>
+
+        <div class="info__buy">
+          <div class="qty" aria-label="Cantidad">
+            <button type="button" (click)="changeQty(-1)" aria-label="Reducir cantidad">
+              <svg class="icon" aria-hidden="true"><use href="#i-minus"></use></svg>
+            </button>
+            <span aria-live="polite">{{ qty() }}</span>
+            <button type="button" (click)="changeQty(1)" aria-label="Aumentar cantidad">
+              <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+            </button>
+          </div>
+
+          <button type="button" class="btn btn--lg info__add" (click)="addToCart()">
+            <svg class="icon" aria-hidden="true"><use href="#i-bag"></use></svg>
+            Añadir a la cesta
+          </button>
+        </div>
+
+        <button type="button" class="btn btn--whatsapp btn--lg btn--block" (click)="openWhatsapp()">
+          <svg class="icon icon--filled" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+          Pedir por WhatsApp
+        </button>
+
+        <ul class="info__perks">
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-truck"></use></svg>
+            Envío 24/48 h en península
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+            Producto original garantizado
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-rotate"></use></svg>
+            Devolución en 14 días
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+            Asesoría personal antes de comprar
+          </li>
+        </ul>
+
+        <div class="info__payment">
+          <span>Aceptamos</span>
+          <div>
+            <span>Visa</span>
+            <span>Mastercard</span>
+            <span>Bizum</span>
+            <span>PayPal</span>
+            <span>Transferencia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container panels">
+    <div class="panels__inner">
+      <div class="panels__nav" role="tablist" aria-label="Información del producto">
+        <button
+          type="button"
+          role="tab"
+          [class.is-active]="openPanel() === 'descripcion'"
+          [attr.aria-selected]="openPanel() === 'descripcion'"
+          (click)="togglePanel('descripcion')"
+        >
+          Descripción
+        </button>
+        @if (notesRows().length > 0) {
+          <button
+            type="button"
+            role="tab"
+            [class.is-active]="openPanel() === 'notas'"
+            [attr.aria-selected]="openPanel() === 'notas'"
+            (click)="togglePanel('notas')"
+          >
+            Pirámide olfativa
+          </button>
+        }
+        <button
+          type="button"
+          role="tab"
+          [class.is-active]="openPanel() === 'envio'"
+          [attr.aria-selected]="openPanel() === 'envio'"
+          (click)="togglePanel('envio')"
+        >
+          Envío y devoluciones
+        </button>
+      </div>
+
+      <div class="panels__body">
+        @switch (openPanel()) {
+          @case ('notas') {
+            <div class="notes">
+              <div class="notes__intro">
+                <span class="eyebrow">La pirámide</span>
+                <p>
+                  Cada fragancia se despliega en tres actos. Así evoluciona
+                  <strong>{{ product.name }}</strong> sobre la piel.
+                </p>
+              </div>
+              <div class="notes__pyramid">
+                @for (row of notesRows(); track row.label; let index = $index) {
+                  <div class="notes__row">
+                    <span class="notes__label">{{ row.label }}</span>
+                    <span class="notes__value">{{ row.value }}</span>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+          @case ('envio') {
+            <div class="prose prose--cols">
+              <div>
+                <h3>Envíos</h3>
+                <p>
+                  Preparamos tu pedido el mismo día si lo confirmas antes de las 16:00
+                  (días laborables). Entrega en península en 24/48 h con seguimiento.
+                  El importe de los productos ya está incluido; los gastos de envío se
+                  confirman por WhatsApp.
+                </p>
+                <p>
+                  Baleares, Canarias, Ceuta y Melilla pueden requerir plazos y costes
+                  distintos: te lo confirmamos por WhatsApp antes de cerrar el pedido.
+                </p>
+              </div>
+              <div>
+                <h3>Devoluciones</h3>
+                <p>
+                  Dispone de 14 días naturales desde la recepción para solicitar la
+                  devolución. Por motivos de higiene, los productos deben estar sin abrir
+                  y con el precinto original intacto.
+                </p>
+                <p>
+                  Escríbenos a WhatsApp y te guiamos paso a paso. Reembolsamos por el
+                  mismo método de pago una vez recibido y revisado el producto.
+                </p>
+              </div>
+            </div>
+          }
+          @default {
+            <div class="prose">
+              <p class="prose__lead">{{ product.description }}</p>
+
+              <h3>Por qué te va a gustar</h3>
+              <ul class="prose__features">
+                @for (feature of product.features; track feature) {
+                  <li>
+                    <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                    {{ feature }}
+                  </li>
+                }
+              </ul>
+
+              <h3>Cómo usarlo</h3>
+              @if (product.category === 'perfumes' || product.category === 'colonias') {
+                <p>
+                  Aplica sobre la piel limpia e hidratada, a unos 15 cm de distancia.
+                  Prioriza puntos de pulso —muñecas, cuello y detrás de las orejas— y no
+                  frotes: deja que el aroma se asiente. Para prolongar la estela, aplica
+                  también una ligera capa sobre la ropa.
+                </p>
+              } @else if (product.category === 'styling') {
+                <p>
+                  Trabaja una pequeña cantidad entre las palmas y distribuye sobre el
+                  cabello seco con los dedos o un peine. Empieza con poco producto y añade
+                  capas hasta lograr la fijación deseada. Se retira fácilmente con agua.
+                </p>
+              } @else if (product.category === 'cabello') {
+                <p>
+                  Aplica sobre cabello húmedo o seco según el producto, distribuyendo de
+                  medios a puntas. Evita el exceso en la raíz. Para mejores resultados,
+                  combínalo con tu rutina habitual de lavado y acondicionado.
+                </p>
+              } @else if (product.category === 'barba') {
+                <p>
+                  Con la barba limpia y ligeramente húmeda, aplica unas gotas de aceite
+                  o una pequeña cantidad de champú. Masajea de raíz a puntas y deja actuar.
+                  El aceite puede usarse a diario; el champú, dos o tres veces por semana.
+                </p>
+              } @else {
+                <p>
+                  Tras el afeitado, aplica una pequeña cantidad sobre la piel seca y
+                  masajea suavemente hasta su absorción. Evita el contacto con los ojos.
+                  Para las máquinas, pulveriza el limpiador sobre las cuchillas y deja
+                  actuar unos segundos antes de retirar los restos.
+                </p>
+              }
+
+              <p class="prose__note">
+                <strong>Nota FAN:</strong> si tienes dudas sobre cuál encaja contigo,
+                escríbenos por WhatsApp. Preferimos recomendarte bien antes que venderte
+                de más.
+              </p>
+            </div>
+          }
+        }
+      </div>
+    </div>
+  </section>
+
+  @if (related().length > 0) {
+    <section class="section related">
+      <div class="container">
+        <div class="section-head" appReveal>
+          <div class="section-head__text">
+            <span class="eyebrow">Combina bien con</span>
+            <h2 class="mt-sm">Completa tu <em>ritual</em></h2>
+          </div>
+          <a routerLink="/tienda" class="link-arrow">
+            Ver toda la tienda
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </a>
+        </div>
+
+        <div class="grid grid-4">
+          @for (item of related(); track item.id) {
+            <app-product-card [product]="item" appReveal />
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <div class="container back-bar">
+    <a routerLink="/tienda" class="link-arrow">
+      <svg class="icon" aria-hidden="true" style="transform: rotate(180deg)"><use href="#i-arrow-right"></use></svg>
+      Seguir explorando
+    </a>
+    <button type="button" class="back-top" (click)="scrollToTop()">
+      Volver arriba
+      <svg class="icon" aria-hidden="true" style="transform: rotate(-90deg)"><use href="#i-arrow-right"></use></svg>
+    </button>
+  </div>
+} @else {
+  <div class="container">
+    <div class="empty">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+      <h2>No encontramos ese producto</h2>
+      <p class="text-muted">
+        Puede que el enlace esté mal o que la referencia ya no esté disponible. Echa un
+        vistazo a la colección completa.
+      </p>
+      <a routerLink="/tienda" class="btn">
+        Ir a la tienda
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+      </a>
+    </div>
+  </div>
+}

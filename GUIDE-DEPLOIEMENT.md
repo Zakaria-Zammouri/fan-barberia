@@ -122,21 +122,20 @@ Sans cette règle, l'accueil fonctionne mais un rafraîchissement sur `/tienda` 
 - [ ] La page d'accueil s'affiche en HTTPS.
 - [ ] Le menu fonctionne (Tienda, Nosotros, Contacto, Legal).
 - [ ] Un lien direct vers `/tienda` et `/producto/khamrah` fonctionne après rafraîchissement.
-- [ ] Le téléphone ouvre bien **+34 603 26 79 64**.
-- [ ] Le bouton WhatsApp ouvre la conversation avec le bon numéro.
-- [ ] Instagram ouvre `@fan_barberia`.
-- [ ] Aucun prix n'est affiché.
+- [ ] Le téléphone et le bouton WhatsApp ouvrent la conversation avec le numéro configuré dans le projet.
+- [ ] Le lien Instagram pointe vers le compte configuré.
+- [ ] Les prix s'affichent avec l'IVA inclus.
 - [ ] Les horaires indiquent **24 h / 24 h**.
 - [ ] Ajout au panier, quantités et commande WhatsApp fonctionnent.
-- [ ] Le message WhatsApp contient les produits et l'adresse, **sans montant**.
+- [ ] Le message WhatsApp contient les produits, les prix et l'adresse.
 - [ ] Le site est lisible sur mobile.
 
 ---
 
 ## Bon à savoir
 
-- **Aucun paiement en ligne** : le client confirme le prix, les frais de port et le paiement par WhatsApp.
+- **Aucun paiement en ligne** : le client confirme les frais de port et le paiement par WhatsApp.
 - **Aucun backend** : rien à maintenir, aucun risque de panne serveur.
 - **Panier et favoris** : conservés dans le navigateur du visiteur (`localStorage`).
-- **Email de contact** : `hola@fanbarberia.es` est encore un placeholder ; le remplacer par l'adresse réelle du client avant diffusion.
+- **Email de contact** : remplacer l'adresse placeholder du projet par l'adresse réelle du client avant diffusion.
 - **Domaine** : facultatif au début. Une adresse gratuite `*.netlify.app` suffit pour présenter le site au client.

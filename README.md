@@ -60,23 +60,13 @@ npx vercel deploy --prod --yes
 
 ## Pedidos por WhatsApp
 
-Todos los botones de compra y consulta apuntan a:
-
-**+34 603 26 79 64** → `https://wa.me/34603267964`
-
-Atención **24 h / 24 h**, todos los días. Instagram: [@fan_barberia](https://www.instagram.com/fan_barberia?avpt=d25rNXkxb3o0M29h).
+Todos los botones de compra y consulta abren un chat de WhatsApp con el número configurado en el proyecto. La atención es **24 h / 24 h**, todos los días, y el perfil de Instagram se enlaza desde la cabecera y el pie.
 
 La web **no cobra online**. Los precios se muestran con IVA incluido; los gastos de envío, el pago (Bizum, transferencia o enlace seguro) y la entrega se confirman por WhatsApp.
 
 ### Cambiar el número o el Instagram
 
-Edita `src/app/core/services/whatsapp.service.ts`:
-
-```ts
-export const WHATSAPP_NUMBER = '34603267964';
-export const WHATSAPP_DISPLAY = '+34 603 26 79 64';
-export const INSTAGRAM_URL = 'https://www.instagram.com/fan_barberia?avpt=d25rNXkxb3o0M29h';
-```
+Edita `src/app/core/services/whatsapp.service.ts` y actualiza las constantes `WHATSAPP_NUMBER`, `WHATSAPP_DISPLAY` e `INSTAGRAM_URL` con los datos del negocio.
 
 ---
 
@@ -102,7 +92,7 @@ El logotipo de FAN se ha recreado como **SVG vectorial** en `public/images/brand
 
 ### Correo de contacto
 
-El correo usado en contacto y textos legales es `hola@fanbarberia.es`. Cámbialo en:
+El correo de contacto se define en `src/app/pages/contact/contact.ts` y en los textos legales. Sustitúyelo por la dirección real del negocio antes de publicar:
 
 - `src/app/pages/contact/contact.ts`
 - `src/app/pages/legal/legal.ts`
